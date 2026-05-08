@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}{{ query }} — BookSearch{% endblock %}
+{% block content %}
+
+{% if error %}
+<div class="alert-error">⚠ {{ error }}</div>
+{% endif %}
+
+<div class="results-layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <form method="get" action="/search">
+      <input type="hidden" name="q" value="{{ query }}"/>
+
+      <div class="filter-group">
+        <label>Sort By</label>
+        <select name="sort" onchange="this.form.submit()">
+          <option value="score desc"     {% if sort=='score desc'     %}selected{% endif %}>Relevance</option>
+          <option value="rating desc"    {% if sort=='rating desc'    %}selected{% endif %}>Rating ↓</option>
+          <option value="price asc"      {% if sort=='price asc'      %}selected{% endif %}>Price ↑</option>
+          <option value="price desc"     {% if sort=='price desc'     %}selected{% endif %}>Price ↓</option>
+          <option value="year desc"      {% if sort=='year desc'      %}selected{% endif %}>Newest First</option>
+          <option value="year asc"       {% if sort=='year asc'       %}selected{% endif %}>Oldest First</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Genre</label>
+        <select name="genre" onchange="this.form.submit()">
+          <option value="">All</option>
+          {% for g, cnt in genres %}
+          <option value="{{ g }}" {% if genre==g %}selected{% endif %}>{{ g }} ({{ cnt }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Language</label>
+        <select name="language" onchange="this.form.submit()">
+          <option value="">All</option>
+          {% for l, cnt in languages %}
+          <option value="{{ l }}" {% if language==l %}selected{% endif %}>{{ l }} ({{ cnt }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Price Range ($)</label>
+        <div class="range-row">
+          <input type="number" name="min_price" placeholder="Min" value="{{ min_price }}" step="0.01" min="0"/>
+          <span>–</span>
+          <input type="number" name="max_price" placeholder="Max" value="{{ max_price }}" step="0.01" min="0"/>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Min Rating</label>
+        <select name="min_rating" onchange="this.form.submit()">
+          <option value="">Any</option>
+          {% for r in [4.8, 4.5, 4.0, 3.5] %}
+          <option value="{{ r }}" {% if min_rating==r|string %}selected{% endif %}>≥ {{ r }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button type="submit" class="btn-primary full-width">Apply Filters</button>
+      <a class="btn-secondary full-width" href="/search?q={{ query }}">Reset Filters</a>
+    </form>
+
+    {% if stats and stats.get('price', {}).get('count', 0) %}
+    <div class="stats-box">
+      <h4>Dataset Stats</h4>
+      {% set ps = stats.get('price', {}) %}
+      {% set rs = stats.get('rating', {}) %}
+      <table>
+        <tr><th></th><th>Price</th><th>Rating</th></tr>
+        <tr><td>Min</td><td>${{ "%.2f"|format((ps.get('min') or 0)|float) }}</td><td>{{ "%.1f"|format((rs.get('min') or 0)|float) }}</td></tr>
+        <tr><td>Max</td><td>${{ "%.2f"|format((ps.get('max') or 0)|float) }}</td><td>{{ "%.1f"|format((rs.get('max') or 0)|float) }}</td></tr>
+        <tr><td>Avg</td><td>${{ "%.2f"|format((ps.get('mean') or 0)|float) }}</td><td>{{ "%.2f"|format((rs.get('mean') or 0)|float) }}</td></tr>
+      </table>
+    </div>
+    {% endif %}
+  </aside>
+
+  <!-- ── Main results ─────────────────────────────────────────── -->
+  <section class="results-main">
+    <div class="results-header">
+      <h2>
+        {% if query and query != '*:*' %}
+          Results for "<em>{{ query }}</em>"
+        {% else %}
+          All Books
+        {% endif %}
+      </h2>
+      <span class="count">{{ num_found }} book{% if num_found != 1 %}s{% endif %} found</span>
+    </div>
+
+    {% if docs %}
+    <div class="book-grid">
+      {% for doc in docs %}
+      <a class="book-card" href="/book/{{ doc.id }}">
+        <div class="book-badge {{ 'available' if doc.get('available') else 'unavailable' }}">
+          {{ "In Stock" if doc.get('available') else "Out of Stock" }}
+        </div>
+        <div class="book-genre">{{ doc.get('genre','') }}</div>
+        <h3>{{ doc.hl_title|safe if doc.hl_title else doc.title }}</h3>
+        <p class="book-author">{{ doc.get('author','') }}</p>
+        <p class="book-desc">
+          {{ doc.hl_description|safe if doc.hl_description else doc.get('description','')[:120] ~ '…' }}
+        </p>
+        <div class="book-meta">
+          <span class="price">${{ "%.2f"|format((doc.get('price') or 0)|float) }}</span>
+          <span class="rating">★ {{ doc.get('rating','') }}</span>
+          <span class="year">{{ doc.get('year','') }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if total_pages > 1 %}
+    <nav class="pagination">
+      {% if page > 1 %}
+      <a href="/search?q={{ query }}&genre={{ genre }}&language={{ language }}&sort={{ sort }}&min_price={{ min_price }}&max_price={{ max_price }}&min_rating={{ min_rating }}&page={{ page-1 }}">&laquo; Prev</a>
+      {% endif %}
+      {% for p in range(1, total_pages+1) %}
+        {% if p == page %}
+        <span class="page-current">{{ p }}</span>
+        {% elif p <= 3 or p >= total_pages-1 or (p >= page-2 and p <= page+2) %}
+        <a href="/search?q={{ query }}&genre={{ genre }}&language={{ language }}&sort={{ sort }}&min_price={{ min_price }}&max_price={{ max_price }}&min_rating={{ min_rating }}&page={{ p }}">{{ p }}</a>
+        {% elif p == 4 and page > 5 %}
+        <span>…</span>
+        {% endif %}
+      {% endfor %}
+      {% if page < total_pages %}
+      <a href="/search?q={{ query }}&genre={{ genre }}&language={{ language }}&sort={{ sort }}&min_price={{ min_price }}&max_price={{ max_price }}&min_rating={{ min_rating }}&page={{ page+1 }}">Next &raquo;</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="no-results">
+      <p>No books found for "<strong>{{ query }}</strong>".</p>
+      <p>Try a different keyword or <a href="/search?q=*:*">browse all books</a>.</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

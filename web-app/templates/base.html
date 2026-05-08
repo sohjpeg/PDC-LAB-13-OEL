@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}BookSearch — Solr{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo">📚 BookSearch</a>
+      <form class="header-search" action="/search" method="get" autocomplete="off">
+        <div class="search-wrapper">
+          <input id="header-q" type="text" name="q"
+                 placeholder="Search books, authors, topics…"
+                 value="{{ query if query is defined else '' }}"
+                 autocomplete="off"/>
+          <div id="autocomplete-list" class="autocomplete-items"></div>
+        </div>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>CS-347 Lab 13 · Apache Solr + Flask · NUST BSCS-13AB</p>
+  </footer>
+
+  <script>
+  // ── Autocomplete ─────────────────────────────────────────────────────────
+  const inp = document.getElementById("header-q");
+  const box = document.getElementById("autocomplete-list");
+  let debounce;
+
+  inp && inp.addEventListener("input", () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(async () => {
+      const q = inp.value.trim();
+      box.innerHTML = "";
+      if (q.length < 2) return;
+      const res  = await fetch(`/autocomplete?q=${encodeURIComponent(q)}`);
+      const sugg = await res.json();
+      sugg.forEach(s => {
+        const item = document.createElement("div");
+        item.className = "autocomplete-item";
+        item.innerHTML = `<strong>${s.title}</strong> <small>by ${s.author}</small>`;
+        item.addEventListener("click", () => {
+          inp.value   = s.title;
+          box.innerHTML = "";
+          inp.closest("form").submit();
+        });
+        box.appendChild(item);
+      });
+    }, 250);
+  });
+
+  document.addEventListener("click", e => {
+    if (!box.contains(e.target) && e.target !== inp) box.innerHTML = "";
+  });
+  </script>
+</body>
+</html>

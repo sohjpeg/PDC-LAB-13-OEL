@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<schema name="books" version="1.6">
+
+  <field name="id"          type="string"  indexed="true"  stored="true"  required="true" multiValued="false" />
+  <field name="title"       type="text_en" indexed="true"  stored="true" />
+  <field name="author"      type="text_en" indexed="true"  stored="true" />
+  <field name="genre"       type="string"  indexed="true"  stored="true" />
+  <field name="year"        type="pint"    indexed="true"  stored="true" />
+  <field name="price"       type="pfloat"  indexed="true"  stored="true" />
+  <field name="rating"      type="pfloat"  indexed="true"  stored="true" />
+  <field name="description" type="text_en" indexed="true"  stored="true" />
+  <field name="publisher"   type="text_en" indexed="true"  stored="true" />
+  <field name="pages"       type="pint"    indexed="true"  stored="true" />
+  <field name="language"    type="string"  indexed="true"  stored="true" />
+  <field name="available"   type="boolean" indexed="true"  stored="true" />
+
+  <!-- catch-all field for full-text search across all text fields -->
+  <field name="_text_"      type="text_en" indexed="true"  stored="false" multiValued="true" />
+
+  <uniqueKey>id</uniqueKey>
+
+  <!-- copy text fields into the catch-all _text_ field -->
+  <copyField source="title"       dest="_text_" />
+  <copyField source="author"      dest="_text_" />
+  <copyField source="description" dest="_text_" />
+  <copyField source="publisher"   dest="_text_" />
+  <copyField source="genre"       dest="_text_" />
+
+</schema>

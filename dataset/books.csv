@@ -1,0 +1,51 @@
+id,title,author,genre,year,price,rating,description,publisher,pages,language,available
+1,The Great Gatsby,F. Scott Fitzgerald,Fiction,1925,12.99,4.5,"A story of the fabulously wealthy Jay Gatsby and his love for Daisy Buchanan",Scribner,180,English,true
+2,To Kill a Mockingbird,Harper Lee,Fiction,1960,14.99,4.8,"The story of racial injustice and the loss of innocence in the American South",J. B. Lippincott,281,English,true
+3,1984,George Orwell,Dystopian,1949,11.99,4.7,"A dystopian novel about totalitarianism and mass surveillance",Secker & Warburg,328,English,true
+4,Pride and Prejudice,Jane Austen,Romance,1813,9.99,4.6,"The story of the Bennet family and the romantic entanglements of their daughters",T. Egerton,432,English,true
+5,The Catcher in the Rye,J.D. Salinger,Fiction,1951,13.99,4.0,"The story of Holden Caulfield and his experiences in New York City",Little Brown,277,English,true
+6,Brave New World,Aldous Huxley,Dystopian,1932,10.99,4.1,"A dystopian novel set in a futuristic World State of genetically modified citizens",Chatto & Windus,311,English,true
+7,The Hobbit,J.R.R. Tolkien,Fantasy,1937,15.99,4.8,"The adventure of Bilbo Baggins the hobbit who embarks on an unexpected journey",George Allen & Unwin,310,English,true
+8,Harry Potter and the Philosopher's Stone,J.K. Rowling,Fantasy,1997,16.99,4.9,"A young boy discovers he is a wizard and attends Hogwarts School of Witchcraft",Bloomsbury,223,English,true
+9,The Lord of the Rings,J.R.R. Tolkien,Fantasy,1954,29.99,4.9,"An epic high fantasy novel about the quest to destroy the One Ring",George Allen & Unwin,1178,English,true
+10,Animal Farm,George Orwell,Satire,1945,8.99,4.3,"An allegorical novella reflecting events leading up to the Russian Revolution",Secker & Warburg,112,English,true
+11,Fahrenheit 451,Ray Bradbury,Dystopian,1953,11.99,4.3,"A dystopian novel about a future society where books are burned",Ballantine Books,256,English,true
+12,The Alchemist,Paulo Coelho,Philosophy,1988,13.99,4.2,"A philosophical novel about a young Andalusian shepherd on a journey",HarperCollins,208,English,true
+13,Dune,Frank Herbert,Science Fiction,1965,18.99,4.7,"An epic science fiction novel set in the distant future amidst a feudal interstellar empire",Chilton Books,412,English,true
+14,Foundation,Isaac Asimov,Science Fiction,1951,14.99,4.5,"A science fiction novel about the fall of a galactic empire",Gnome Press,244,English,true
+15,Neuromancer,William Gibson,Science Fiction,1984,13.99,4.2,"A cyberpunk novel that follows Henry Case a washed-up computer hacker",Ace Books,271,English,true
+16,The Hitchhiker's Guide to the Galaxy,Douglas Adams,Science Fiction,1979,12.99,4.7,"A comedy science fiction series about the journey through the universe",Pan Books,193,English,true
+17,Crime and Punishment,Fyodor Dostoevsky,Psychological Fiction,1866,11.99,4.4,"The mental anguish and moral dilemmas of Raskolnikov a poor student in Saint Petersburg",The Russian Messenger,549,Russian,true
+18,The Brothers Karamazov,Fyodor Dostoevsky,Philosophical Fiction,1880,15.99,4.6,"A passionate philosophical novel about faith morality and reason",The Russian Messenger,796,Russian,true
+19,Don Quixote,Miguel de Cervantes,Adventure,1605,13.99,4.3,"The adventures of the self-proclaimed knight Don Quixote and his squire Sancho Panza",Francisco de Robles,863,Spanish,true
+20,Moby Dick,Herman Melville,Adventure,1851,11.99,4.0,"The narrative of the obsessive quest of Captain Ahab for revenge on Moby Dick the white whale",Harper & Brothers,635,English,true
+21,The Odyssey,Homer,Epic Poetry,800,9.99,4.5,"The ten-year journey of Odysseus after the fall of Troy",Ancient Greece,324,Greek,true
+22,War and Peace,Leo Tolstoy,Historical Fiction,1869,19.99,4.5,"A novel that chronicles the French invasion of Russia and its impact on Tsarist society",The Russian Messenger,1225,Russian,true
+23,Anna Karenina,Leo Tolstoy,Realist Fiction,1878,16.99,4.4,"A complex novel that interweaves the tragic romance of Anna Karenina",The Russian Messenger,864,Russian,true
+24,Hamlet,William Shakespeare,Drama,1603,8.99,4.7,"The tragedy of Prince Hamlet who is called to avenge his father's murder",Nicholas Ling,342,English,true
+25,Macbeth,William Shakespeare,Drama,1623,8.99,4.5,"A Scottish general receives a prophecy from a trio of witches that he will become King of Scotland",Edward Blount,83,English,true
+26,The Da Vinci Code,Dan Brown,Thriller,2003,14.99,3.9,"Robert Langdon investigates a murder in the Louvre Museum discovering a battle between secret societies",Doubleday,454,English,true
+27,Gone Girl,Gillian Flynn,Thriller,2012,13.99,4.0,"On the morning of their fifth wedding anniversary Nick Dunne reports that his wife Amy has gone missing",Crown Publishing,422,English,true
+28,The Girl with the Dragon Tattoo,Stieg Larsson,Mystery,2005,15.99,4.2,"A journalist is hired to investigate a 40-year-old unsolved mystery in a wealthy Swedish family",Norstedts Forlag,672,Swedish,true
+29,In Cold Blood,Truman Capote,True Crime,1966,13.99,4.4,"The 1959 murders of four members of the Clutter family in Holcomb Kansas",Random House,343,English,true
+30,The Shining,Stephen King,Horror,1977,14.99,4.5,"Jack Torrance becomes winter caretaker at the isolated Overlook Hotel in Colorado",Doubleday,447,English,true
+31,It,Stephen King,Horror,1986,19.99,4.3,"A group of children face an evil entity that exploits the fears of its victims",Viking Press,1138,English,false
+32,The Stand,Stephen King,Horror,1978,22.99,4.4,"A plague kills most of the world's population and the survivors are divided into two groups",Doubleday,823,English,true
+33,A Brief History of Time,Stephen Hawking,Science,1988,15.99,4.5,"A landmark volume in science writing that explains cosmology to the general reader",Bantam Dell,212,English,true
+34,Sapiens: A Brief History of Humankind,Yuval Noah Harari,History,2011,17.99,4.4,"A brief history of humankind from the Stone Age up to the twenty-first century",Dvir Publishing House,443,English,true
+35,Thinking Fast and Slow,Daniel Kahneman,Psychology,2011,16.99,4.3,"The two systems that drive the way we think fast intuitive thinking and slow deliberate thinking",Farrar Straus and Giroux,499,English,true
+36,The Power of Habit,Charles Duhigg,Self-Help,2012,14.99,4.1,"Why habits exist and how they can be changed",Random House,371,English,true
+37,Atomic Habits,James Clear,Self-Help,2018,16.99,4.8,"How tiny changes can yield remarkable results in building good habits",Avery Publishing,320,English,true
+38,Clean Code,Robert C. Martin,Technology,2008,45.99,4.4,"A handbook of agile software craftsmanship for writing better code",Prentice Hall,431,English,true
+39,The Pragmatic Programmer,David Thomas,Technology,1999,49.99,4.5,"From journeyman to master programmer - tips and tricks for modern software development",Addison-Wesley,352,English,true
+40,Design Patterns,Gang of Four,Technology,1994,55.99,4.6,"Elements of reusable object-oriented software design patterns",Addison-Wesley,395,English,false
+41,The Lean Startup,Eric Ries,Business,2011,16.99,4.1,"How today's entrepreneurs use continuous innovation to create radically successful businesses",Crown Business,299,English,true
+42,Zero to One,Peter Thiel,Business,2014,15.99,4.2,"Notes on startups or how to build the future by the founder of PayPal",Crown Business,195,English,true
+43,Good to Great,Jim Collins,Business,2001,17.99,4.1,"Why some companies make the leap and others don't",HarperBusiness,320,English,true
+44,The Innovator's Dilemma,Clayton Christensen,Business,1997,18.99,4.2,"When new technologies cause great firms to fail",Harvard Business Review Press,288,English,true
+45,Educated,Tara Westover,Memoir,2018,15.99,4.7,"A memoir about a young girl who kept out of school leaves her survivalist family and goes on to earn a PhD",Random House,352,English,true
+46,The Glass Castle,Jeannette Walls,Memoir,2005,13.99,4.5,"A remarkable memoir of resilience and redemption and a revelatory look into a family at once deeply dysfunctional",Scribner,288,English,true
+47,Becoming,Michelle Obama,Memoir,2018,19.99,4.8,"An intimate reckoning of personal triumphs and disappointments by former First Lady Michelle Obama",Crown Publishing,426,English,true
+48,The Art of War,Sun Tzu,Philosophy,500,7.99,4.4,"An ancient Chinese military treatise dating from the Late Spring and Autumn Period",Various,273,Chinese,true
+49,Meditations,Marcus Aurelius,Philosophy,180,9.99,4.6,"A series of personal writings by Marcus Aurelius Roman Emperor recording his private notes",Various,254,Latin,true
+50,Thinking in Systems,Donella Meadows,Science,2008,16.99,4.5,"A primer on systems thinking and its application to environmental and social systems",Chelsea Green,218,English,true

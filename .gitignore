@@ -1,0 +1,5 @@
+﻿solr-9.10.1/
+solr-9.10.1.tgz
+__pycache__/
+*.pyc
+.claude/

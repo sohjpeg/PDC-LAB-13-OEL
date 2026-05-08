@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title if book else 'Book Not Found' }} — BookSearch{% endblock %}
+{% block content %}
+
+{% if book %}
+<div class="detail-page">
+  <a class="back-link" href="javascript:history.back()">← Back to results</a>
+
+  <div class="detail-card">
+    <div class="detail-badge {{ 'available' if book.get('available') else 'unavailable' }}">
+      {{ "In Stock" if book.get('available') else "Out of Stock" }}
+    </div>
+
+    <div class="detail-genre">{{ book.get('genre','') }}</div>
+    <h1>{{ book.title }}</h1>
+    <h2 class="detail-author">by {{ book.get('author','Unknown') }}</h2>
+
+    <div class="detail-meta">
+      <div class="meta-item"><span class="meta-label">Year</span><span>{{ book.get('year','') }}</span></div>
+      <div class="meta-item"><span class="meta-label">Pages</span><span>{{ book.get('pages','') }}</span></div>
+      <div class="meta-item"><span class="meta-label">Language</span><span>{{ book.get('language','') }}</span></div>
+      <div class="meta-item"><span class="meta-label">Publisher</span><span>{{ book.get('publisher','') }}</span></div>
+      <div class="meta-item"><span class="meta-label">Rating</span><span class="big-rating">★ {{ book.get('rating','') }}</span></div>
+      <div class="meta-item"><span class="meta-label">Price</span><span class="big-price">${{ "%.2f"|format((book.get('price') or 0)|float) }}</span></div>
+    </div>
+
+    <div class="detail-description">
+      <h3>Description</h3>
+      <p>{{ book.get('description','No description available.') }}</p>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="no-results">
+  <h2>Book not found</h2>
+  <a href="/">Back to home</a>
+</div>
+{% endif %}
+{% endblock %}
