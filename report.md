@@ -16,7 +16,7 @@ Please convert this Markdown document into a well-formatted academic report PDF.
 **Faculty of Computing**
 **Course Code:** CS-347 — Parallel & Distributed Computing
 **Lab:** 13 — Open Ended Lab
-**Class:** BSCS-13AB
+**Class:** BSCS-13B
 **Date:** 8th May 2026
 **Instructor:** Dr. Khurram Shahzad
 **Student Name:** *(your name)*
@@ -552,4 +552,4 @@ The Flask web application demonstrated a complete, functional integration: a use
 
 ---
 
-*Report prepared for CS-347 Lab 13 — NUST, Faculty of Computing, BSCS-13AB*
+*Report prepared for CS-347 Lab 13 — NUST, Faculty of Computing, BSCS-13B*

@@ -1,7 +1,7 @@
 # Lab 13 — Indexing, Importing and Searching Data in Apache Solr
 
 **Course:** CS-347 Parallel & Distributed Computing  
-**Class:** BSCS-13AB  
+**Class:** BSCS-13B  
 **Instructor:** Dr. Khurram Shahzad  
 
 ---
